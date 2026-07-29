@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mishank Chadha | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f4f7fc;
+      color: #1e2a3a;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,120,212,0.1);
+      padding: 14px 52px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 16px rgba(0,120,212,0.07);
+    }
+    .nav-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #0078d4, #7b61ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul li a {
+      color: #4a6080;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.25s;
+      position: relative;
+    }
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: linear-gradient(90deg, #0078d4, #7b61ff);
+      transition: width 0.3s;
+      border-radius: 2px;
+    }
+    nav ul li a:hover { color: #0078d4; }
+    nav ul li a:hover::after { width: 100%; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #eaf4ff 0%, #f0ecff 40%, #e8f8ff 80%, #fef9ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,120,212,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 450px; height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(123,97,255,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== PROFILE PHOTO ===== */
+    .photo-ring {
+      width: 170px;
+      height: 170px;
+      margin: 0 auto 28px;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Spinning gradient border */
+    .photo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(
+        #0078d4 0deg,
+        #7b61ff 90deg,
+        #38c6f5 180deg,
+        #0078d4 360deg
+      );
+      animation: spinRing 3s linear infinite;
+      z-index: 0;
+    }
+    @keyframes spinRing {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Glow effect */
+    .photo-ring::after {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,120,212,0.18), transparent 65%);
+      z-index: -1;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50%       { opacity: 1;   transform: scale(1.08); }
+    }
+
+    /* Photo container - white gap between border and image */
+    .photo-container {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      margin: 4px;
+    }
+
+    /* Actual Photo */
+    .profile-photo {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 24px rgba(0,120,212,0.15);
+    }
+
+    /* Fallback avatar if photo doesn't load */
+    .photo-fallback {
+      width: 154px;
+      height: 154px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 2px;
+      border: 4px solid #fff;
+      box-shadow: 0 6px 24px rgba(0,120,212,0.15);
+    }
+
+    /* Online green dot */
+    .online-dot {
+      position: absolute;
+      bottom: 14px;
+      right: 6px;
+      width: 22px;
+      height: 22px;
+      background: #22c55e;
+      border: 3px solid #fff;
+      border-radius: 50%;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(34,197,94,0.5);
+    }
+
+    /* Floating shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .shape-1 {
+      width: 60px; height: 60px;
+      top: 18%; left: 8%;
+      background: linear-gradient(135deg, #0078d4, #38c6f5);
+      animation: float1 6s ease-in-out infinite;
+    }
+    .shape-2 {
+      width: 40px; height: 40px;
+      top: 28%; right: 10%;
+      background: linear-gradient(135deg, #7b61ff, #c084fc);
+      animation: float2 8s ease-in-out infinite;
+    }
+    .shape-3 {
+      width: 26px; height: 26px;
+      bottom: 22%; left: 14%;
+      background: linear-gradient(135deg, #38c6f5, #0078d4);
+      animation: float1 5s ease-in-out infinite 1s;
+    }
+    @keyframes float1 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-18px) rotate(180deg); }
+    }
+    @keyframes float2 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50%      { transform: translateY(-12px) rotate(-180deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #0d1f35;
+      margin-bottom: 12px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero .subtitle {
+      font-size: 1.05rem;
+      color: #4a6080;
+      line-height: 1.65;
+      max-width: 620px;
+      margin: 0 auto 24px;
+    }
+    .hero .subtitle strong { color: #0078d4; }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .hero-badges span {
+      background: #fff;
+      border: 1.5px solid rgba(0,120,212,0.2);
+      color: #0078d4;
+      padding: 6px 16px;
+      border-radius: 30px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(0,120,212,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .hero-badges span:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,120,212,0.15); }
+
+    .hero-cta { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      color: #fff;
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      box-shadow: 0 4px 20px rgba(0,120,212,0.28);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .btn-primary:hover { opacity: 0.88; transform: translateY(-2px); }
+    .btn-outline {
+      background: #fff;
+      color: #0078d4;
+      padding: 13px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      border: 1.5px solid rgba(0,120,212,0.3);
+      box-shadow: 0 2px 10px rgba(0,120,212,0.08);
+      transition: background 0.25s, transform 0.25s;
+    }
+    .btn-outline:hover { background: #eaf4ff; transform: translateY(-2px); }
+
+    /* ===== SECTIONS ===== */
+    section { max-width: 1020px; margin: 70px auto; padding: 0 28px; }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #0d1f35;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(0,120,212,0.25), transparent);
+      border-radius: 2px;
+    }
+
+    /* ===== COPILOT ===== */
+    .copilot-wrap {
+      background: linear-gradient(145deg, #eaf4ff 0%, #f2eeff 60%, #e8f8ff 100%);
+      border: 1.5px solid rgba(0,120,212,0.2);
+      border-radius: 24px;
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,120,212,0.09);
+    }
+    .copilot-wrap::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(123,97,255,0.12), transparent 70%);
+      pointer-events: none;
+    }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 30px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+      box-shadow: 0 3px 14px rgba(0,120,212,0.25);
+    }
+    .copilot-wrap h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #0d1f35;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .copilot-lead {
+      font-size: 0.96rem;
+      color: #3a5068;
+      line-height: 1.82;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+    .copilot-lead strong { color: #0078d4; }
+
+    .enterprise-block {
+      background: #fff;
+      border: 1.5px solid rgba(0,120,212,0.18);
+      border-left: 5px solid #0078d4;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 20px 0 26px;
+      box-shadow: 0 4px 20px rgba(0,120,212,0.08);
+      position: relative;
+      z-index: 1;
+    }
+    .proj-label {
+      display: inline-block;
+      background: linear-gradient(135deg, #eaf4ff, #f2eeff);
+      border: 1px solid rgba(0,120,212,0.2);
+      color: #0078d4;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .enterprise-block h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.02rem;
+      color: #0d1f35;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .enterprise-block p { font-size: 0.91rem; color: #4a6080; line-height: 1.78; margin-bottom: 14px; }
+    .enterprise-block p strong { color: #0078d4; }
+    .tech-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tech-pills span {
+      background: linear-gradient(135deg, #eaf4ff, #f2eeff);
+      border: 1px solid rgba(0,120,212,0.18);
+      color: #0060a8;
+      padding: 4px 13px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .copilot-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; position: relative; z-index: 1; }
+    .copilot-tags span {
+      background: #fff;
+      border: 1.5px solid rgba(123,97,255,0.25);
+      color: #5b3fc8;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      box-shadow: 0 2px 8px rgba(123,97,255,0.08);
+    }
+
+    .copilot-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+    .copilot-card {
+      background: #fff;
+      border: 1px solid rgba(0,120,212,0.13);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: center;
+      border-top: 4px solid #0078d4;
+      box-shadow: 0 4px 16px rgba(0,120,212,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .copilot-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,120,212,0.14); }
+    .copilot-card .c-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .copilot-card h4 { font-size: 0.9rem; color: #0d1f35; margin-bottom: 7px; font-weight: 700; }
+    .copilot-card p { font-size: 0.8rem; color: #6080a0; line-height: 1.6; }
+
+    /* ===== ABOUT ===== */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 700px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-text {
+      background: #fff;
+      border: 1px solid rgba(0,120,212,0.1);
+      border-radius: 20px;
+      padding: 32px;
+      font-size: 0.95rem;
+      color: #3a5068;
+      line-height: 1.85;
+      box-shadow: 0 4px 18px rgba(0,120,212,0.06);
+    }
+    .about-text strong { color: #0078d4; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-card {
+      background: linear-gradient(145deg, #eaf4ff, #f2eeff);
+      border: 1px solid rgba(0,120,212,0.15);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,120,212,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,120,212,0.13); }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-lbl { font-size: 0.79rem; color: #6080a0; margin-top: 4px; font-weight: 500; }
+
+    /* ===== TIMELINE ===== */
+    .timeline { position: relative; padding-left: 36px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(to bottom, #0078d4, #7b61ff, rgba(123,97,255,0.15));
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 28px; }
+    .tl-dot {
+      position: absolute;
+      left: -30px; top: 18px;
+      width: 16px; height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #0078d4;
+      box-shadow: 0 0 0 4px rgba(0,120,212,0.12);
+    }
+    .tl-dot.active {
+      background: linear-gradient(135deg, #0078d4, #7b61ff);
+      border-color: transparent;
+      box-shadow: 0 0 0 4px rgba(0,120,212,0.15), 0 0 16px rgba(0,120,212,0.3);
+    }
+    .job-card {
+      background: #fff;
+      border: 1px solid rgba(0,120,212,0.1);
+      border-radius: 18px;
+      padding: 26px 30px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .job-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,120,212,0.12); border-color: rgba(0,120,212,0.25); }
+    .job-hdr { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .job-hdr h3 { font-family: 'Poppins', sans-serif; font-size: 1.05rem; color: #0d1f35; font-weight: 700; }
+    .date-badge {
+      background: linear-gradient(135deg, #eaf4ff, #f0ecff);
+      border: 1px solid rgba(0,120,212,0.2);
+      color: #0078d4;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .date-badge.live { background: linear-gradient(135deg, #e8fdf0, #d4fae6); border-color: rgba(22,163,74,0.25); color: #16a34a; }
+    .company-name { font-size: 0.9rem; font-weight: 600; color: #4a6080; margin-bottom: 12px; }
+    .company-name span { font-weight: 400; color: #8090a8; font-size: 0.83rem; }
+    .job-card ul { padding-left: 18px; }
+    .job-card ul li { font-size: 0.89rem; color: #4a6080; line-height: 1.75; margin-bottom: 5px; }
+    .job-card ul li strong { color: #0078d4; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .skill-pills span {
+      background: linear-gradient(135deg, #f0ecff, #eaf4ff);
+      border: 1px solid rgba(123,97,255,0.2);
+      color: #5b3fc8;
+      padding: 4px 13px;
+      border-radius: 20px;
+      font-size: 0.79rem;
+      font-weight: 500;
+    }
+
+    /* ===== SKILLS ===== */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px; }
+    .sk-card {
+      background: #fff;
+      border: 1px solid rgba(0,120,212,0.1);
+      border-radius: 18px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+      border-bottom: 4px solid transparent;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .sk-card:hover { transform: translateY(-5px); box-shadow: 0 10px 28px rgba(0,120,212,0.13); border-bottom-color: #0078d4; }
+    .sk-card .sk-icon { font-size: 2.1rem; margin-bottom: 10px; }
+    .sk-card p { font-size: 0.86rem; font-weight: 600; color: #1e2a3a; }
+
+    /* ===== EDUCATION ===== */
+    .edu-card {
+      background: #fff;
+      border: 1px solid rgba(0,120,212,0.1);
+      border-radius: 20px;
+      padding: 30px 36px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .edu-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,120,212,0.1); }
+    .edu-icon-box {
+      width: 72px; height: 72px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eaf4ff, #f0ecff);
+      border: 1.5px solid rgba(0,120,212,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0,120,212,0.1);
+    }
+    .edu-details h3 { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 700; color: #0d1f35; margin-bottom: 4px; }
+    .edu-details p { font-size: 0.9rem; color: #6080a0; margin-bottom: 8px; }
+    .edu-year {
+      display: inline-block;
+      background: linear-gradient(135deg, #eaf4ff, #f0ecff);
+      border: 1px solid rgba(0,120,212,0.2);
+      color: #0078d4;
+      padding: 3px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-wrap {
+      background: linear-gradient(145deg, #eaf4ff 0%, #f2eeff 60%, #e8f8ff 100%);
+      border: 1.5px solid rgba(0,120,212,0.18);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,120,212,0.09);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-wrap h2 { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 700; color: #0d1f35; margin-bottom: 12px; }
+    .contact-wrap p { color: #4a6080; font-size: 1rem; margin-bottom: 32px; }
+    .contact-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .contact-btns a {
+      padding: 14px 32px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.93rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .contact-btns a:hover { transform: translateY(-3px); }
+    .c-email { background: linear-gradient(135deg, #0078d4, #7b61ff); color: #fff; box-shadow: 0 4px 22px rgba(0,120,212,0.3); }
+    .c-phone { background: #fff; color: #0078d4; border: 1.5px solid rgba(0,120,212,0.25); box-shadow: 0 4px 14px rgba(0,120,212,0.08); }
+    .c-phone:hover { background: #eaf4ff; }
+
+    /* ===== FOOTER ===== */
+    footer { text-align: center; padding: 28px; color: #8090a8; font-size: 0.84rem; background: #fff; border-top: 1px solid rgba(0,120,212,0.08); margin-top: 40px; }
+    footer strong { color: #0078d4; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f4f7fc; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#0078d4, #7b61ff); border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 12px 20px; flex-wrap: wrap; gap: 10px; }
+      nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+      .hero h1 { font-size: 2rem; }
+      .copilot-wrap { padding: 28px 22px; }
+      section { margin: 46px auto; }
+      .edu-card { flex-direction: column; }
+      .shape { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Mishank Chadha</div>
+  <ul>
+    <li><a href="#copilot">🤖 Copilot</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="shape shape-1"></div>
+  <div class="shape shape-2"></div>
+  <div class="shape shape-3"></div>
+
+  <div class="hero-inner">
+
+    <!-- ✅ PROFILE PHOTO WITH SMART FALLBACK -->
+    <div class="photo-ring">
+      <div class="photo-container">
+        <img
+          class="profile-photo"
+          src="mishank.jpg"
+          alt="Mishank Chadha"
+          onerror="
+            this.style.display='none';
+            this.nextElementSibling.style.display='flex';
+          "
+        />
+        <div class="photo-fallback">MC</div>
+      </div>
+      <div class="online-dot"></div>
+    </div>
+
+    <h1>Mishank <span>Chadha</span></h1>
+    <p class="subtitle">
+      <strong>Support Escalation Engineer @ Microsoft</strong><br/>
+      Microsoft 365 Copilot Specialist &nbsp;·&nbsp; AI Agent Builder &nbsp;·&nbsp; Cloud Migration Expert
+    </p>
+
+    <div class="hero-badges">
+      <span>🏢 Microsoft</span>
+      <span>📍 India</span>
+      <span>⏳ 10+ Years Experience</span>
+      <span>🤖 AI Agent Developer</span>
+      <span>☁️ M365 Expert</span>
+      <span>🌏 Asia AI Enablement</span>
+    </div>
+
+    <div class="hero-cta">
+      <a class="btn-primary" href="#contact">📬 Get In Touch</a>
+      <a class="btn-outline" href="#copilot">🤖 View Copilot Work</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ⭐ COPILOT -->
+<section id="copilot">
+  <div class="copilot-wrap">
+    <div class="featured-badge">⭐ Featured Expertise</div>
+    <h2>🤖 Microsoft Copilot — Highlighted Work</h2>
+    <p class="copilot-lead">
+      Specialized in <strong>Microsoft 365 Copilot Administration</strong>, <strong>Copilot Chat</strong>,
+      <strong>Copilot Studio</strong>, and <strong>Agent Builder</strong>. Designed and developed multiple
+      AI agents including advanced <strong>multi-agent architectures</strong> that intelligently route
+      complex queries to the most appropriate agent, improving efficiency and response quality.
+      <br/><br/>
+      Worked on <strong>Project Vector AI</strong> — building an advanced Analytical Agent with specialized
+      child agents for analytical and Q&A scenarios. Delivered sessions on <strong>Copilot, Copilot Studio,
+      CoWork, Scout</strong>, and <strong>Microsoft 365 Agent Builder</strong>, enabling customers &
+      colleagues across <strong>Asia</strong> to adopt AI and boost productivity.
+    </p>
+
+    <div class="enterprise-block">
+      <div class="proj-label">🏆 Key Project</div>
+      <h4>Enterprise Service Operations Copilot</h4>
+      <p>
+        Designed and implemented an <strong>Enterprise Service Operations Copilot</strong> using
+        <strong>Microsoft Copilot Studio, Azure OpenAI, Power Automate,</strong> and <strong>Power BI</strong>,
+        integrating <strong>ServiceNow, Teams, SharePoint,</strong> and <strong>Azure Monitor</strong>.
+        Built a multi-agent architecture with <strong>RAG-based knowledge retrieval</strong>,
+        automated ticket management, and executive analytics dashboards —
+        reducing incident investigation effort through <strong>AI-assisted workflows</strong>.
+      </p>
+      <div class="tech-pills">
+        <span>Copilot Studio</span><span>Azure OpenAI</span><span>Power Automate</span>
+        <span>Power BI</span><span>ServiceNow</span><span>Microsoft Teams</span>
+        <span>SharePoint</span><span>Azure Monitor</span><span>RAG</span>
+        <span>Multi-Agent</span><span>Ticket Automation</span><span>Analytics Dashboard</span>
+      </div>
+    </div>
+
+    <div class="copilot-tags">
+      <span>M365 Copilot Admin</span><span>Copilot Chat</span><span>Copilot Studio</span>
+      <span>AI Agent Builder</span><span>Multi-Agent Architecture</span><span>Project Vector AI</span>
+      <span>Prompt Engineering</span><span>CoWork</span><span>Scout</span><span>AI Adoption — Asia</span>
+    </div>
+
+    <div class="copilot-cards">
+      <div class="copilot-card">
+        <div class="c-icon">🏗️</div>
+        <h4>Enterprise Ops Copilot</h4>
+        <p>Full-stack enterprise Copilot integrating ServiceNow, Teams, SharePoint & Azure Monitor.</p>
+      </div>
+      <div class="copilot-card">
+        <div class="c-icon">🧠</div>
+        <h4>Project Vector AI</h4>
+        <p>Advanced Analytical Agent with specialized child agents for analytical & Q&A scenarios.</p>
+      </div>
+      <div class="copilot-card">
+        <div class="c-icon">🔀</div>
+        <h4>Multi-Agent Architecture</h4>
+        <p>Intelligent query routing across agents for maximum efficiency & response quality.</p>
+      </div>
+      <div class="copilot-card">
+        <div class="c-icon">📚</div>
+        <h4>RAG Knowledge Retrieval</h4>
+        <p>Implemented RAG-based retrieval for accurate, grounded AI responses at scale.</p>
+      </div>
+      <div class="copilot-card">
+        <div class="c-icon">🌏</div>
+        <h4>AI Enablement — Asia</h4>
+        <p>Enabled customers & colleagues across Asia to adopt AI and boost productivity.</p>
+      </div>
+      <div class="copilot-card">
+        <div class="c-icon">🎤</div>
+        <h4>Speaker & Trainer</h4>
+        <p>Sessions on Copilot, Copilot Studio, CoWork, Scout & M365 Agent Builder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title"><span>👤</span> About Me</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      I'm <strong>Mishank Chadha</strong>, a <strong>Support Escalation Engineer at Microsoft</strong>
+      with over <strong>10 years of experience</strong> in Microsoft 365, Exchange Online, cloud migrations,
+      and AI-powered productivity solutions. I specialize in solving complex technical challenges,
+      architecting intelligent AI agents, and empowering organizations to leverage the full potential
+      of Microsoft technologies. Passionate about driving AI adoption and enabling teams across
+      <strong>Asia</strong> to work smarter with Copilot.
+    </div>
+    <div class="about-stats">
+      <div class="stat-card"><div class="stat-num">10+</div><div class="stat-lbl">Years of Experience</div></div>
+      <div class="stat-card"><div class="stat-num">5</div><div class="stat-lbl">Years at Microsoft</div></div>
+      <div class="stat-card"><div class="stat-num">AI</div><div class="stat-lbl">Agent Developer</div></div>
+      <div class="stat-card"><div class="stat-num">🌏</div><div class="stat-lbl">Asia AI Enablement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <h2 class="section-title"><span>💼</span> Work Experience</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot active"></div>
+      <div class="job-card">
+        <div class="job-hdr">
+          <h3>Support Escalation Engineer</h3>
+          <span class="date-badge live">🟢 2021 – Present &nbsp;·&nbsp; 5 Years</span>
+        </div>
+        <div class="company-name">🏢 Microsoft <span>| M365 Copilot & AI Division</span></div>
+        <ul>
+          <li>Specialized in <strong>Microsoft 365 Copilot Administration</strong>, Copilot Chat, Copilot Studio & Agent Builder.</li>
+          <li>Designed & developed multiple <strong>AI agents</strong> with multi-agent architectures for intelligent query routing.</li>
+          <li>Built <strong>Enterprise Service Operations Copilot</strong> using Copilot Studio, Azure OpenAI, Power Automate & Power BI.</li>
+          <li>Worked on <strong>Project Vector AI</strong> — advanced Analytical Agent with specialized child agents.</li>
+          <li>Integrated <strong>ServiceNow, Teams, SharePoint</strong> & Azure Monitor into AI-powered workflows.</li>
+          <li>Delivered sessions on <strong>Copilot, CoWork, Scout</strong> & M365 Agent Builder across Asia.</li>
+          <li>Managed escalated cases for <strong>Exchange Online</strong>, mail flow & hybrid Exchange.</li>
+        </ul>
+        <div class="skill-pills">
+          <span>M365 Copilot</span><span>Copilot Studio</span><span>Azure OpenAI</span>
+          <span>Power Automate</span><span>Power BI</span><span>RAG</span>
+          <span>Exchange Online</span><span>ServiceNow</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="job-card">
+        <div class="job-hdr"><h3>Senior Consultant</h3><span class="date-badge">2020 – 2021</span></div>
+        <div class="company-name">🏢 Quinox <span>| Bangalore</span></div>
+        <ul>
+          <li>Senior-level consulting for Microsoft 365 implementations & enterprise migrations.</li>
+          <li>Managed <strong>tenant-to-tenant migrations</strong> and Exchange Online deployments.</li>
+          <li>Optimized cloud productivity environments for enterprise clients.</li>
+        </ul>
+        <div class="skill-pills"><span>Microsoft 365</span><span>Cloud Consulting</span><span>Exchange Online</span><span>Tenant Migrations</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="job-card">
+        <div class="job-hdr"><h3>Tech Lead</h3><span class="date-badge">2019 – 2020</span></div>
+        <div class="company-name">🏢 Convergys <span>| Gurgaon</span></div>
+        <ul>
+          <li>Led technical teams on Microsoft 365 infrastructure & cloud migration projects.</li>
+          <li>Drove <strong>Google Workspace to M365</strong> and <strong>Gmail to Exchange Online</strong> migrations.</li>
+          <li>Mentored junior engineers and handled escalated technical issues.</li>
+        </ul>
+        <div class="skill-pills"><span>Tech Leadership</span><span>G Suite to M365</span><span>Gmail to Exchange</span><span>Team Mentoring</span></div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="job-card">
+        <div class="job-hdr"><h3>System Administrator</h3><span class="date-badge">2017 – 2019</span></div>
+        <div class="company-name">🏢 IT By Design <span>| Chandigarh / Noida</span></div>
+        <ul>
+          <li>Administered Microsoft 365 tenants, Exchange Online & on-premises infrastructure.</li>
+          <li>Managed mailbox migrations, mail flow configs & <strong>hybrid Exchange</strong> setups.</li>
+          <li>Supported <strong>Google Drive to OneDrive/SharePoint</strong> migrations.</li>
+        </ul>
+        <div class="skill-pills"><span>System Admin</span><span>Exchange Hybrid</span><span>OneDrive</span><span>SharePoint</span><span>Mail Flow</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title"><span>🛠️</span> Core Skills</h2>
+  <div class="skills-grid">
+    <div class="sk-card"><div class="sk-icon">🤖</div><p>Microsoft 365 Copilot</p></div>
+    <div class="sk-card"><div class="sk-icon">🏗️</div><p>Copilot Studio & Agent Builder</p></div>
+    <div class="sk-card"><div class="sk-icon">🧠</div><p>AI Agent Development</p></div>
+    <div class="sk-card"><div class="sk-icon">📧</div><p>Exchange Online</p></div>
+    <div class="sk-card"><div class="sk-icon">📬</div><p>Mail Flow & Hybrid Exchange</p></div>
+    <div class="sk-card"><div class="sk-icon">🔄</div><p>Migration Technologies</p></div>
+    <div class="sk-card"><div class="sk-icon">📁</div><p>OneDrive & SharePoint</p></div>
+    <div class="sk-card"><div class="sk-icon">🚨</div><p>Customer Escalation Mgmt</p></div>
+    <div class="sk-card"><div class="sk-icon">🎓</div><p>Technical Training & Mentoring</p></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title"><span>🎓</span> Education</h2>
+  <div class="edu-card">
+    <div class="edu-icon-box">🎓</div>
+    <div class="edu-details">
+      <h3>B.E. Electronics & Communication Engineering</h3>
+      <p>DAV Institute of Engineering & Technology</p>
+      <span class="edu-year">📅 2013 – 2017</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <h2>📬 Let's Connect</h2>
+    <p>Interested in AI, Microsoft Copilot, M365, or cloud migrations? Let's talk!</p>
+    <div class="contact-btns">
+      <a class="c-email" href="mailto:chadha.mishank@gmail.com">📧 chadha.mishank@gmail.com</a>
+      <a class="c-phone" href="tel:+916239448240">📞 +91-6239448240</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <strong>Mishank Chadha</strong> · Support Escalation Engineer · Microsoft 365 Copilot Specialist · AI Agent Builder</p>
+  <p style="margin-top:6px;">Crafted with ❤️ · Powered by Microsoft Technology & AI</p>
+</footer>
+
+</body>
+</html>
